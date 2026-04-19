@@ -1,0 +1,130 @@
+body {
+  background: var(--bg-color);
+  font-family: 'Comic Neue', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background 0.5s ease;
+}
+
+.calculator {
+  background: #fff;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Cute Calculator sentence animation */
+h2 {
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  animation: fadeTitle 4s ease-in-out infinite;
+}
+
+@keyframes fadeTitle {
+  0%   {opacity: 0.6; transform: scale(0.95);}
+  50%  {opacity: 1;   transform: scale(1);}
+  100% {opacity: 0.6; transform: scale(0.95);}
+}
+
+#themeSelector {
+  margin-bottom: 15px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 2px solid var(--accent-color);
+}
+
+#display, #sciDisplay {
+  width: 100%;
+  height: 50px;
+  font-size: 1.5em;
+  border-radius: 12px;
+  border: 2px solid var(--accent-color);
+  margin-bottom: 15px;
+  text-align: right;
+  padding: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 buttons per row */
+  gap: 10px;
+}
+
+.sci-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.buttons button, #toggleHistory, .history button, #modeSelector button {
+  height: 50px;
+  border-radius: 12px;
+  border: none;
+  background: var(--button-color);
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.buttons button:active, #modeSelector button:active {
+  transform: scale(0.9);
+}
+
+/* Operator buttons highlighted */
+.operator {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* History styling */
+.history {
+  margin-top: 15px;
+  text-align: left;
+  max-height: 150px;
+  overflow-y: auto;
+  border-top: 2px solid var(--accent-color);
+  padding-top: 10px;
+  animation: fadeIn 0.5s ease;
+}
+
+.history.hidden, #bmiMode.hidden, #convertMode.hidden, #sciMode.hidden, #calcMode.hidden, #ageMode.hidden {
+  display: none;
+}
+
+.history h3 {
+  color: var(--accent-color);
+  margin-bottom: 5px;
+}
+
+.history li {
+  background: var(--button-color);
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 1em;
+}
+
+/* Themes */
+:root {
+  --bg-color: #ffeaf4;
+  --accent-color: #ff69b4;
+  --button-color: #ffb6c1;
+}
+
+.pink { --bg-color: #ffeaf4; --accent-color: #ff69b4; --button-color: #ffb6c1; }
+.mint { --bg-color: #eaffea; --accent-color: #2ecc71; --button-color: #a3e4d7; }
+.lavender { --bg-color: #f3e5f5; --accent-color: #9b59b6; --button-color: #d2b4de; }
+.sky { --bg-color: #eaf6ff; --accent-color: #3498db; --button-color: #aed6f1; }
+.dark { --bg-color: #2c3e50; --accent-color: #ecf0f1; --button-color: #34495e; }
